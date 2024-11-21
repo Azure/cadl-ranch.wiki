@@ -25,4 +25,18 @@ With the old packages, the script `cadl-ranch` had been used. With the new chang
 
 `npx tsp-spector serve ./node_modules/@azure-tools/http-specs/specs --port 3002  --coverageFile ./coverage/cadl-ranch-coverage-typescript-modular-azure.json`
 
-## Step 3: 
+**Note**: The above example is used only for reference. All scripts which use `cadl-ranch` must be changed to `tsp-spector`.
+
+## Step 3: Storage Account Name change
+With the old packages, the storage account name `azuresdkcadlranch` had been used. With the new changes, the storage account name must be changed to `typespec`. Please take a look at the following example for reference:
+
+**Old Script**
+
+`npx cadl-ranch upload-coverage --coverageFile $(TypeSpec_TESTSERVER_COVERAGE_RLC_AZURE_REPORT) --generatorName typescript/rlc --storageAccountName azuresdkcadlranch --generatorVersion $(node -p -e "require('./package.json').version") --generatorMode azure`
+
+**New Script**
+
+`npx tsp-spector upload-coverage --coverageFile $(TypeSpec_TESTSERVER_COVERAGE_RLC_AZURE_REPORT) --generatorName typescript/rlc --storageAccountName typespec --generatorVersion $(node -p -e "require('./package.json').version") --generatorMode azure`
+
+## Step 4: Verify the changes in the dashboard
+Once the coverage files have been uploaded to `typespec` storage account, You could verify the changes in the `spec-dashboard` and `azure-spec-dashboard` packages. Execute `pnpm start` from the packages and view the dashboard. 
